@@ -1,5 +1,7 @@
 # STM32 RTOS Monitoring System
 
+[![Host Firmware Tests](https://github.com/Gauravsinha96/STM32-RTOS-Monitoring/actions/workflows/host-tests.yml/badge.svg?branch=main)](https://github.com/Gauravsinha96/STM32-RTOS-Monitoring/actions/workflows/host-tests.yml)
+
 A real-time embedded monitoring firmware developed
 for the STM32F103C8T6 using Embedded C, FreeRTOS,
 STM32 HAL, timer-triggered ADC and DMA.
