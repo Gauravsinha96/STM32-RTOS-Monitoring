@@ -1,0 +1,38 @@
+# Build output
+Debug/
+Release/
+build/
+*.o
+*.d
+*.elf
+*.hex
+*.bin
+*.map
+*.list
+*.su
+*.cyclo
+
+# Test generated files
+*.exe
+*.gcda
+*.gcno
+*.gcov
+
+# Local backups
+backups/
+*.bak
+
+# Workspace metadata
+.metadata/
+
+# Temporary files
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
+
+# Credentials
+.env
+.env.*
+*.pem
+*.key
