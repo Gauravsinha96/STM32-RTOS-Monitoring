@@ -1,0 +1,110 @@
+===== COMPREHENSIVE FAULT INJECTION =====
+
+===== FI-01 ADC deinit failure =====
+[PASS] Recovery correctly rejects failure
+[PASS] DMA interrupt isolated
+[PASS] Timer remains stopped
+[PASS] DMA remains disabled
+
+===== FI-02 MSP deinit failure =====
+[PASS] Recovery correctly rejects failure
+[PASS] DMA interrupt isolated
+[PASS] Timer remains stopped
+[PASS] DMA remains disabled
+
+===== FI-03 ADC init failure =====
+[PASS] Recovery correctly rejects failure
+[PASS] DMA interrupt isolated
+[PASS] Timer remains stopped
+[PASS] DMA remains disabled
+
+===== FI-04 MSP init failure =====
+[PASS] Recovery correctly rejects failure
+[PASS] DMA interrupt isolated
+[PASS] Timer remains stopped
+[PASS] DMA remains disabled
+
+===== FI-05 Channel 0 failure =====
+[PASS] Recovery correctly rejects failure
+[PASS] DMA interrupt isolated
+[PASS] Timer remains stopped
+[PASS] DMA remains disabled
+
+===== FI-06 Channel 1 failure =====
+[PASS] Recovery correctly rejects failure
+[PASS] DMA interrupt isolated
+[PASS] Timer remains stopped
+[PASS] DMA remains disabled
+
+===== FI-07 Calibration failure =====
+[PASS] Recovery correctly rejects failure
+[PASS] DMA interrupt isolated
+[PASS] Timer remains stopped
+[PASS] DMA remains disabled
+
+===== FI-08 DMA startup failure =====
+[PASS] Recovery correctly rejects failure
+[PASS] DMA interrupt isolated
+[PASS] Timer remains stopped
+[PASS] DMA remains disabled
+
+===== FI-09 Incorrect DMA state =====
+[PASS] Recovery correctly rejects failure
+[PASS] DMA interrupt isolated
+[PASS] Timer remains stopped
+[PASS] DMA remains disabled
+
+===== FI-10 DMA enable missing =====
+[PASS] Recovery correctly rejects failure
+[PASS] DMA interrupt isolated
+[PASS] Timer remains stopped
+[PASS] DMA remains disabled
+
+===== FI-11 Timer startup failure =====
+[PASS] Recovery correctly rejects failure
+[PASS] DMA interrupt isolated
+[PASS] Timer remains stopped
+[PASS] DMA remains disabled
+
+===== FI-12 Timer shutdown failure =====
+[PASS] Recovery correctly rejects failure
+[PASS] DMA interrupt isolated
+[PASS] Timer remains stopped
+[PASS] DMA remains disabled
+
+===== FI-13 RTOS clear failure =====
+[PASS] Recovery correctly rejects failure
+[PASS] DMA interrupt isolated
+[PASS] Timer remains stopped
+[PASS] DMA remains disabled
+
+===== FI-14 RTOS wait failure =====
+[PASS] Recovery correctly rejects failure
+[PASS] DMA interrupt isolated
+[PASS] Timer remains stopped
+[PASS] DMA remains disabled
+
+===== FI-15 Stale DMA completion =====
+[PASS] Recovery correctly rejects failure
+[PASS] DMA interrupt isolated
+[PASS] Timer remains stopped
+[PASS] DMA remains disabled
+
+===== FI-16 ADC hardware error =====
+[PASS] Recovery correctly rejects failure
+[PASS] DMA interrupt isolated
+[PASS] Timer remains stopped
+[PASS] DMA remains disabled
+
+===== FI-17 Cleanup failures =====
+[PASS] FAULT state maintained
+[PASS] All three cleanup failures recorded
+[PASS] DMA interrupt isolated despite failures
+[PASS] Sensor task suspended despite failures
+[PASS] All cleanup operations attempted
+[PASS] Failed shutdown remains observable
+
+===== FAULT INJECTION SUMMARY =====
+Total  : 70
+Passed : 70
+Failed : 0
