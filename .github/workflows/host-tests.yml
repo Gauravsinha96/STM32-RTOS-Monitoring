@@ -1,0 +1,51 @@
+name: Host Firmware Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  host-tests:
+    name: STM32 Host Regression Tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Verify toolchain
+        run: |
+          gcc --version
+          python --version
+          bash --version
+
+      - name: Validate test runner syntax
+        run: bash -n host_tests/run_tests.sh
+
+      - name: Run host regression tests
+        shell: bash
+        env:
+          CC: gcc
+          PYTHON: python
+        run: bash host_tests/run_tests.sh
+
+      - name: Verify production source integrity
+        if: always()
+        run: |
+          git diff --exit-code HEAD -- \
+            Core Drivers Middlewares tests \
+            host_tests/mocks \
+            host_tests/tests \
+            host_tests/scripts
