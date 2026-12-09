@@ -29,34 +29,27 @@ recovery and firmware reliability testing.
 
 ## System Architecture
 
-```text
-    TIM3 Trigger
-         |
-         v
-    Dual-Channel ADC
-         |
-         v
-    Circular DMA
-         |
-         v
-    DMA Completion Interrupt
-         |
-         v
-    Sensor Task
-         |
-         v
-    RTOS Message Queue
-         |
-         v
-    Processing Task
-         |
-         v
-    Communication Task
-         |
-         v
-    UART Telemetry
-```
+```mermaid
+flowchart TD
+    subgraph HW["Hardware Acquisition"]
+        A["TIM3 Trigger - 100 Hz"] --> B["Dual-Channel ADC"]
+        B --> C["Circular DMA"]
+    end
 
+    subgraph ISR["Interrupt Layer"]
+        D["DMA Completion Interrupt"]
+    end
+
+    subgraph RTOS["FreeRTOS Application"]
+        E["Sensor Task"] --> F["RTOS Message Queue"]
+        F --> G["Processing Task"]
+        G --> H["Communication Task"]
+    end
+
+    C --> D
+    D -->|Thread Flag| E
+    H --> I["UART Telemetry"]
+```
 
 ## Hardware and Software
 
