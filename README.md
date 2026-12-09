@@ -30,25 +30,15 @@ recovery and firmware reliability testing.
 ## System Architecture
 
 ```mermaid
-flowchart TD
-    subgraph HW["Hardware Acquisition"]
-        A["TIM3 Trigger - 100 Hz"] --> B["Dual-Channel ADC"]
-        B --> C["Circular DMA"]
-    end
-
-    subgraph ISR["Interrupt Layer"]
-        D["DMA Completion Interrupt"]
-    end
-
-    subgraph RTOS["FreeRTOS Application"]
-        E["Sensor Task"] --> F["RTOS Message Queue"]
-        F --> G["Processing Task"]
-        G --> H["Communication Task"]
-    end
-
-    C --> D
-    D -->|Thread Flag| E
-    H --> I["UART Telemetry"]
+graph TD
+    A[TIM3 Trigger - 100 Hz] --> B[Dual-Channel ADC]
+    B --> C[Circular DMA]
+    C --> D[DMA Completion Interrupt]
+    D -->|Thread Flag| E[Sensor Task]
+    E --> F[RTOS Message Queue]
+    F --> G[Processing Task]
+    G --> H[Communication Task]
+    H --> I[UART Telemetry]
 ```
 
 ## Hardware and Software
